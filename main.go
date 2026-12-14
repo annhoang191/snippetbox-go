@@ -18,7 +18,13 @@ func snippetView(w http.ResponseWriter, r *http.Request){
 }
 
 func snippetCreate(w http.ResponseWriter, r *http.Request){
-  w.Write([]byte("Create a new snippet"))
+  if r.Method != "POST" {
+    w.Header().Set("Allow", http.MethodPost)
+    http.Error(w, "Method not allowed", 405)
+    return
+  }
+
+ w.Write([]byte("Create a new snippet"))
 }
 
 func main(){
